@@ -1,1 +1,9 @@
-.venv
+.ven/
+.venv/
+.vscode/
+__pycache__/
+data/raw/
+data/bronze/
+data/silver/
+data/rejects/
+.env
