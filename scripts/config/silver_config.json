@@ -1,0 +1,27 @@
+@"
+{
+  "batch_id": "BATCH_20261130_01",
+  "timezone": "UTC",
+  "incidents": {
+    "source_path": "data/bronze/bronze_releves_incidents.csv",
+    "silver_path": "data/silver/silver_incidents.parquet",
+    "quarantine_path": "data/quarantine/quarantine_incidents.csv",
+    "valid_shifts": ["matin", "apres-midi", "nuit"],
+    "severity_min": 1,
+    "severity_max": 5
+  },
+  "telemetry": {
+    "source_path": "data/bronze/bronze_telemetry.csv",
+    "silver_path": "data/silver/silver_telemetry.parquet",
+    "quarantine_path": "data/quarantine/quarantine_telemetry.csv",
+    "dedup_strategy": "keep_last",
+    "bounds": {
+      "temperature_c": {"min": -20.0, "max": 250.0},
+      "pressure_bar": {"min": 0.0, "max": 500.0},
+      "voltage_mean_v": {"min": 0.0, "max": 400.0},
+      "rotation_mean_rpm": {"min": 0.0, "max": 10000.0},
+      "pieces_produced": {"min": 0, "max": 500}
+    }
+  }
+}
+"@ | Set-Content -Path "config\silver_config.json" -Encoding UTF8
